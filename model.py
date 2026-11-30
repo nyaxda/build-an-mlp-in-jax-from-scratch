@@ -167,8 +167,16 @@ def sgd_update_params(params, grads, learning_rate):
     # TODO: apply one SGD step to every parameter using its gradient and a learning rate
     return jax.tree_util.tree_map(lambda p, g: p - learning_rate * g, params, grads)
 
-# Step 19 - training_step (not yet solved)
-# TODO: implement
+# Step 19 - training_step
+import jax
+import jax.numpy as jnp
+
+def training_step(params, x, one_hot_targets, learning_rate):
+    # TODO: compute current loss + grads via the upstream helpers, then SGD-update params.
+    loss = loss_fn_of_params(params, x, one_hot_targets)
+    grads = compute_param_grads(params, x, one_hot_targets)
+    updated_params = sgd_update_params(params, grads, learning_rate)
+    return updated_params, loss
 
 # Step 20 - train_mlp (not yet solved)
 # TODO: implement
